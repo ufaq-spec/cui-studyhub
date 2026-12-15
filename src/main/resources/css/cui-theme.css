@@ -66,10 +66,13 @@
 .btn-primary, .btn-gold { -fx-background-color: -cui-gold; -fx-background-insets: 0; -fx-text-fill: -cui-on-gold; -fx-background-radius: 8; -fx-padding: 8 16 8 16; -fx-font-weight: bold; -fx-cursor: hand; }
 .btn-primary:hover, .btn-gold:hover { -fx-background-color: -cui-gold-hover; }
 .btn-primary:focused, .btn-gold:focused { -fx-background-color: white, -cui-gold; -fx-background-insets: 0, 1; }
-.btn-primary:disabled { -fx-opacity: 0.45; }
+.btn-primary:disabled, .btn-gold:disabled {
+    -fx-background-color: #33342f; -fx-text-fill: #75776f; -fx-opacity: 1; -fx-cursor: default; }
+.btn-danger:disabled { -fx-background-color: #2a2224; -fx-text-fill: #6d4c4f; -fx-opacity: 1; -fx-cursor: default; }
+.btn-light:disabled { -fx-opacity: 0.35; -fx-cursor: default; }
 .btn-ghost { -fx-background-color: -cui-border, -cui-raised; -fx-background-insets: 0, 1; -fx-text-fill: -cui-text; -fx-background-radius: 8, 7; -fx-padding: 7 14 7 14; -fx-cursor: hand; }
 .btn-ghost:hover { -fx-background-color: -cui-gold, -cui-hover; }
-.btn-ghost:disabled { -fx-opacity: 0.45; }
+.btn-ghost:disabled { -fx-opacity: 0.35; -fx-cursor: default; }
 .btn-danger { -fx-background-color: #3a2224; -fx-background-insets: 0; -fx-text-fill: -cui-red; -fx-background-radius: 8; -fx-padding: 7 14 7 14; -fx-cursor: hand; }
 .btn-danger:hover { -fx-background-color: #4a282a; }
 .btn-light { -fx-background-color: -cui-border, -cui-raised; -fx-background-insets: 0, 1; -fx-text-fill: -cui-text; -fx-background-radius: 8, 7; -fx-padding: 6 14 6 14; -fx-cursor: hand; }

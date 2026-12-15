@@ -72,17 +72,29 @@ public final class CatalogView implements Screen {
             return e == null ? "" : e.enrolled ? "Enrolled" : "\u2605 Saved";
         }));
         table.setItems(filtered);
+        // Fit every column inside the table instead of cutting the last ones off (no sideways scrolling).
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
         VBox.setVgrow(table, Priority.ALWAYS);
         table.getSelectionModel().selectedItemProperty().addListener((o, a, c) -> showDetail(c));
         table.setPlaceholder(new Label("No subjects match your filters."));
 
         HBox filters = UI.row(10, search, category, semester);
-        VBox actions = new VBox(8, UI.row(8, save, enroll, repeat), UI.row(8, remove));
+        // Full-width buttons: a row of narrow buttons used to cut every label down to "...".
+        VBox actions = new VBox(8, save, enroll, repeat, remove);
+        for (Button b : new Button[]{save, enroll, repeat, remove}) {
+            b.setMaxWidth(Double.MAX_VALUE);
+            b.setMinWidth(Region.USE_PREF_SIZE);
+        }
+        save.setTooltip(new Tooltip("Save this subject to your list now and enroll later."));
+        enroll.setTooltip(new Tooltip("Enroll in this subject and choose whose Drive material to follow."));
         repeat.setTooltip(new Tooltip("Ask the subject's teacher for approval to repeat an earlier-semester course."));
         remove.setTooltip(new Tooltip("Remove this saved course from your list."));
-        VBox side = UI.card(10, UI.label("Subject details", "h3"), detail, actions);
-        side.setPrefWidth(300);
+        VBox side = UI.card(10, UI.label("Subject details", "h3"), detail,
+                UI.label("What you can do", "muted"), actions);
+        side.setPrefWidth(330);
+        side.setMinWidth(330);
         HBox body = new HBox(14, table, side);
+        table.setMinWidth(420);
         HBox.setHgrow(table, Priority.ALWAYS);
         VBox.setVgrow(body, Priority.ALWAYS);
         root.setPadding(new Insets(20));

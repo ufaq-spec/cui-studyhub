@@ -67,7 +67,9 @@ public final class MyCoursesView implements Screen {
         Motion.progress(bar, p.fraction());
         Label pl = UI.label(p.done + " / " + p.total + " files (" + p.percent() + "%)", "muted");
 
-        HBox actions = UI.row(8,
+        // FlowPane so the buttons wrap onto a second line instead of squeezing into "..." on narrow windows.
+        FlowPane actions = new FlowPane(8, 8);
+        actions.getChildren().addAll(
                 UI.button("Teacher Drive Material", "btn-primary", () -> ctx.nav.goDrive(e.courseCode)),
                 UI.button(teacher == null ? "Choose instructor" : "Change instructor", "btn-ghost", () -> changeInstructor(e)),
                 UI.button("Message instructor", "btn-ghost", () -> {

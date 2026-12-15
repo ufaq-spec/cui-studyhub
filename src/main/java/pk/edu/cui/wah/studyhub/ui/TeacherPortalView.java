@@ -239,7 +239,10 @@ public final class TeacherPortalView implements Screen {
         });
         Button remove = UI.button("Remove", "btn-danger", this::removeMaterial);
 
-        VBox v = new VBox(12, UI.row(10, UI.label("Subject:", "h3"), matCourse), mats, UI.row(8, open, check, version, revision, history, remove),
+        FlowPane matActions = new FlowPane(8, 8);
+        matActions.getChildren().addAll(open, check, version, revision, history, remove);
+
+        VBox v = new VBox(12, UI.row(10, UI.label("Subject:", "h3"), matCourse), mats, matActions,
                 UI.label("You may remove any material that is wrong; for someone else's material you must give a reason, which is recorded in the audit log.", "muted"),
                 UI.card(8, UI.label("Add Drive material", "h3"), UI.row(10, folder, title, type), UI.row(10, desc, loc), UI.row(10, spaced, add)));
         return UI.scroll(v);
