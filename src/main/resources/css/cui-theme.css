@@ -1,0 +1,188 @@
+/* CUI Wah Study Hub theme: dark charcoal + amber gold (matches the CUOnline portal) */
+.root {
+    -cui-bg: #121416;
+    -cui-surface: #1c1d21;
+    -cui-raised: #232529;
+    -cui-hover: #292b30;
+    -cui-selected: #2d2822;
+    -cui-border: #34363b;
+    -cui-gold: #dba34d;
+    -cui-gold-hover: #e8b465;
+    -cui-on-gold: #17130c;
+    -cui-text: #ecedef;
+    -cui-muted: #94979e;
+    -cui-green: #5cbf85;
+    -cui-red: #e5736f;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+
+    /* JavaFX (Modena) palette: every default control derives its colors from these */
+    -fx-base: #232529;
+    -fx-background: -cui-bg;
+    -fx-control-inner-background: -cui-surface;
+    -fx-control-inner-background-alt: #1f2125;
+    -fx-accent: -cui-gold;
+    -fx-default-button: -cui-gold;
+    -fx-focus-color: -cui-gold;
+    -fx-faint-focus-color: transparent;
+    -fx-selection-bar: -cui-selected;
+    -fx-selection-bar-non-focused: -cui-selected;
+    -fx-selection-bar-text: -cui-text;
+    -fx-text-base-color: -cui-text;
+    -fx-text-background-color: -cui-text;
+    -fx-text-inner-color: -cui-text;
+    -fx-mark-color: -cui-text;
+    -fx-mark-highlight-color: -cui-text;
+    -fx-box-border: -cui-border;
+    -fx-outer-border: -cui-border;
+    -fx-text-box-border: -cui-border;
+    -fx-text-fill: -cui-text;
+}
+.label { -fx-text-fill: -cui-text; }
+.muted { -fx-text-fill: -cui-muted; -fx-font-size: 12px; }
+.h1 { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -cui-text; }
+.h2 { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -cui-text; }
+.h3 { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -cui-text; }
+.on-dark { -fx-text-fill: white; }
+
+.topbar { -fx-background-color: -cui-surface; -fx-padding: 10 18 10 18; }
+.topbar .label { -fx-text-fill: -cui-text; }
+.topbar .brand { -fx-font-size: 18px; -fx-font-weight: bold; }
+.topbar .chip-user { -fx-background-color: -cui-raised; -fx-border-color: -cui-border; -fx-background-radius: 14; -fx-border-radius: 14; -fx-padding: 4 12 4 12; }
+.topbar-line { -fx-background-color: -cui-gold; -fx-min-height: 2; -fx-pref-height: 2; -fx-max-height: 2; }
+
+.card { -fx-background-color: -cui-surface; -fx-background-radius: 12; -fx-padding: 16; -fx-border-color: -cui-border; -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 12, 0.1, 0, 3); }
+.card-flat { -fx-background-color: -cui-surface; -fx-background-radius: 10; -fx-padding: 12; -fx-border-color: -cui-border; -fx-border-radius: 10; }
+
+/* ---------- buttons ---------- */
+.button, .toggle-button, .menu-button { -fx-background-color: -cui-border, -cui-raised; -fx-background-insets: 0, 1; -fx-background-radius: 8, 7; -fx-text-fill: -cui-text; }
+.button:hover, .toggle-button:hover, .menu-button:hover { -fx-background-color: -cui-border, -cui-hover; }
+.button:focused, .toggle-button:focused, .menu-button:focused { -fx-background-color: -cui-gold, -cui-raised; }
+.button:default, .toggle-button:selected { -fx-background-color: -cui-gold; -fx-background-insets: 0; -fx-text-fill: -cui-on-gold; }
+.button:default:hover { -fx-background-color: -cui-gold-hover; }
+
+.btn-primary, .btn-gold { -fx-background-color: -cui-gold; -fx-background-insets: 0; -fx-text-fill: -cui-on-gold; -fx-background-radius: 8; -fx-padding: 8 16 8 16; -fx-font-weight: bold; -fx-cursor: hand; }
+.btn-primary:hover, .btn-gold:hover { -fx-background-color: -cui-gold-hover; }
+.btn-primary:focused, .btn-gold:focused { -fx-background-color: white, -cui-gold; -fx-background-insets: 0, 1; }
+.btn-primary:disabled { -fx-opacity: 0.45; }
+.btn-ghost { -fx-background-color: -cui-border, -cui-raised; -fx-background-insets: 0, 1; -fx-text-fill: -cui-text; -fx-background-radius: 8, 7; -fx-padding: 7 14 7 14; -fx-cursor: hand; }
+.btn-ghost:hover { -fx-background-color: -cui-gold, -cui-hover; }
+.btn-ghost:disabled { -fx-opacity: 0.45; }
+.btn-danger { -fx-background-color: #3a2224; -fx-background-insets: 0; -fx-text-fill: -cui-red; -fx-background-radius: 8; -fx-padding: 7 14 7 14; -fx-cursor: hand; }
+.btn-danger:hover { -fx-background-color: #4a282a; }
+.btn-light { -fx-background-color: -cui-border, -cui-raised; -fx-background-insets: 0, 1; -fx-text-fill: -cui-text; -fx-background-radius: 8, 7; -fx-padding: 6 14 6 14; -fx-cursor: hand; }
+.btn-light:hover { -fx-background-color: -cui-gold, -cui-hover; }
+
+/* ---------- sidebar (after the generic buttons so it wins) ---------- */
+.nav { -fx-background-color: -cui-surface; -fx-padding: 14 10 14 10; -fx-border-color: -cui-border; -fx-border-width: 0 1 0 0; }
+.nav-button { -fx-background-color: transparent; -fx-text-fill: -cui-text; -fx-alignment: CENTER_LEFT; -fx-padding: 10 14 10 14;
+    -fx-background-radius: 8; -fx-font-size: 13.5px; -fx-cursor: hand; -fx-pref-width: 210; }
+.nav-button:hover { -fx-background-color: -cui-hover; }
+.nav-button:selected { -fx-background-color: -cui-gold, -cui-selected; -fx-background-insets: 0, 0 0 0 3; -fx-text-fill: -cui-text; -fx-font-weight: bold; }
+.nav-badge { -fx-background-color: -cui-gold; -fx-text-fill: -cui-on-gold; -fx-background-radius: 10; -fx-padding: 1 7 1 7; -fx-font-size: 11px; -fx-font-weight: bold; }
+
+/* ---------- inputs ---------- */
+.text-field, .password-field, .text-area, .combo-box-base, .choice-box, .spinner { -fx-background-color: -cui-surface; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: -cui-border; }
+.text-field, .text-area { -fx-text-fill: -cui-text; -fx-prompt-text-fill: #777a82; -fx-highlight-fill: -cui-gold; -fx-highlight-text-fill: -cui-on-gold; }
+.text-field:focused, .password-field:focused, .text-area:focused, .combo-box-base:focused, .choice-box:focused, .spinner:focused { -fx-border-color: -cui-gold; }
+.text-area .content { -fx-background-color: -cui-surface; -fx-background-radius: 8; }
+.text-area .scroll-pane > .viewport { -fx-background-color: -cui-surface; }
+.spinner > .text-field, .combo-box-base > .text-field { -fx-background-color: transparent; -fx-border-color: transparent; }
+.spinner .increment-arrow-button, .spinner .decrement-arrow-button, .combo-box-base > .arrow-button { -fx-background-color: transparent; }
+.combo-box > .list-cell, .combo-box > .list-cell:filled:selected { -fx-background-color: transparent; -fx-text-fill: -cui-text; }
+
+.check-box .box, .radio-button .radio { -fx-background-color: #55585f, -cui-surface; -fx-background-insets: 0, 1; }
+.check-box:focused .box, .radio-button:focused .radio { -fx-background-color: -cui-gold, -cui-surface; }
+.check-box:selected .box { -fx-background-color: -cui-gold; -fx-background-insets: 0; }
+.check-box:selected .mark, .check-box:indeterminate .mark { -fx-background-color: -cui-on-gold; }
+.check-box:indeterminate .box { -fx-background-color: -cui-gold; }
+.radio-button:selected .radio { -fx-background-color: -cui-gold, -cui-surface; }
+.radio-button:selected .dot { -fx-background-color: -cui-gold; }
+.hyperlink, .hyperlink:visited { -fx-text-fill: -cui-gold; }
+
+/* ---------- popups, menus, tooltips, dialogs ---------- */
+.combo-box-popup > .list-view, .choice-box > .context-menu, .context-menu { -fx-background-color: -cui-border, -cui-raised; -fx-background-insets: 0, 1; -fx-background-radius: 8, 7; }
+.combo-box-popup .list-view .list-cell { -fx-padding: 6 10 6 10; -fx-text-fill: -cui-text; -fx-background-color: transparent; }
+.combo-box-popup .list-view .list-cell:filled:hover { -fx-background-color: -cui-hover; }
+.combo-box-popup .list-view .list-cell:filled:selected { -fx-background-color: -cui-selected; -fx-text-fill: -cui-gold; }
+.menu-item:focused { -fx-background-color: -cui-selected; }
+.menu-item > .label, .menu-item:focused > .label { -fx-text-fill: -cui-text; }
+.tooltip { -fx-background-color: -cui-border, -cui-raised; -fx-background-insets: 0, 1; -fx-background-radius: 7, 6; -fx-text-fill: -cui-text; }
+
+.dialog-pane { -fx-background-color: -cui-surface; }
+.dialog-pane > .header-panel { -fx-background-color: -cui-raised; -fx-border-color: -cui-border; -fx-border-width: 0 0 1 0; }
+.dialog-pane > .header-panel .label, .dialog-pane > .content.label { -fx-text-fill: -cui-text; }
+
+/* ---------- badges, progress ---------- */
+.chip { -fx-background-color: -cui-raised; -fx-text-fill: #c9cbd0; -fx-background-radius: 6; -fx-padding: 2 9 2 9; -fx-font-size: 11px; }
+.chip-green { -fx-background-color: #1d3327; -fx-text-fill: -cui-green; -fx-background-radius: 6; -fx-padding: 2 9 2 9; -fx-font-size: 11px; }
+.chip-gold { -fx-background-color: #352c1c; -fx-text-fill: -cui-gold; -fx-background-radius: 6; -fx-padding: 2 9 2 9; -fx-font-size: 11px; }
+.chip-red { -fx-background-color: #3a2224; -fx-text-fill: -cui-red; -fx-background-radius: 6; -fx-padding: 2 9 2 9; -fx-font-size: 11px; }
+
+.progress-bar > .track { -fx-background-color: #303237; -fx-background-radius: 8; -fx-background-insets: 0; }
+.progress-bar > .bar { -fx-background-color: -cui-gold; -fx-background-radius: 8; -fx-background-insets: 0; -fx-padding: 0.4em; }
+.progress-bar.done > .bar { -fx-background-color: -cui-green; }
+.progress-indicator { -fx-progress-color: -cui-gold; }
+
+/* ---------- tables, lists, scrolling ---------- */
+.table-view { -fx-background-color: -cui-surface; -fx-background-radius: 10; -fx-border-color: -cui-border; -fx-border-radius: 10; }
+.table-view .column-header-background { -fx-background-color: -cui-raised; -fx-background-radius: 10 10 0 0; }
+.table-view .column-header, .table-view .filler { -fx-background-color: transparent; -fx-size: 36; }
+.table-view .column-header .label { -fx-text-fill: -cui-muted; -fx-font-weight: bold; }
+.table-row-cell { -fx-table-cell-border-color: transparent; }
+.table-row-cell:filled:hover { -fx-background-color: -cui-hover; }
+.table-row-cell:filled:selected { -fx-background-color: -cui-selected; }
+.table-row-cell:selected .text { -fx-fill: -cui-text; }
+.list-view { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.list-cell { -fx-background-color: transparent; -fx-padding: 0; -fx-text-fill: -cui-text; }
+.list-cell:filled:selected { -fx-background-color: -cui-selected; }
+.list-cell:filled:selected .conv-item { -fx-background-color: -cui-selected; }
+.list-cell:filled:hover .conv-item { -fx-background-color: -cui-hover; }
+.scroll-pane { -fx-background-color: transparent; -fx-background-insets: 0; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.scroll-bar, .scroll-pane > .corner { -fx-background-color: transparent; }
+.scroll-bar > .track { -fx-background-color: transparent; }
+.scroll-bar > .thumb { -fx-background-color: #494c53; -fx-background-radius: 6; -fx-background-insets: 2; }
+.scroll-bar > .thumb:hover { -fx-background-color: #62656d; }
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button { -fx-background-color: transparent; }
+.separator > .line { -fx-border-color: -cui-border transparent transparent transparent; }
+.split-pane { -fx-background-color: -cui-bg; }
+
+/* ---------- titled panes and tabs ---------- */
+.titled-pane > .title { -fx-background-color: -cui-raised; -fx-background-radius: 8; }
+.titled-pane > .content { -fx-background-color: -cui-surface; -fx-border-color: -cui-border; }
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: transparent; -fx-border-color: transparent transparent -cui-border transparent; }
+.tab-pane > .tab-header-area .tab { -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 0; -fx-padding: 6 14 6 14;
+    -fx-border-color: transparent; -fx-border-width: 0 0 2 0; }
+.tab-pane > .tab-header-area .tab:selected { -fx-border-color: transparent transparent -cui-gold transparent; }
+.tab-pane .tab .tab-label { -fx-text-fill: -cui-muted; }
+.tab-pane .tab:selected .tab-label { -fx-text-fill: -cui-text; }
+.tab-pane .focus-indicator { -fx-border-color: transparent; }
+
+/* ---------- login ---------- */
+.login-brand { -fx-background-color: linear-gradient(to bottom right, #1c1d21, #121416); }
+.login-card { -fx-background-color: -cui-surface; -fx-background-radius: 14; -fx-padding: 26; }
+.logo-circle { -fx-background-color: -cui-raised; -fx-background-radius: 100; }
+.logo-text { -fx-font-weight: bold; -fx-text-fill: -cui-text; }
+.hint-ok { -fx-text-fill: -cui-green; -fx-font-size: 12px; }
+.hint-bad { -fx-text-fill: -cui-red; -fx-font-size: 12px; }
+
+/* ---------- messages ---------- */
+.chat-bg { -fx-background-color: -cui-bg; }
+.chat-header { -fx-background-color: -cui-surface; -fx-padding: 10 16 10 16; -fx-border-color: -cui-border; -fx-border-width: 0 0 1 0; }
+.conv-item { -fx-padding: 10 12 10 12; -fx-background-color: -cui-surface; -fx-background-radius: 8; }
+.avatar { -fx-background-color: -cui-gold; -fx-background-radius: 30; }
+.avatar .avatar-text, .topbar .avatar-text { -fx-text-fill: -cui-on-gold; -fx-font-weight: bold; }
+.bubble-me { -fx-background-color: #3a2f1c; -fx-background-radius: 12 12 2 12; -fx-padding: 7 11 5 11; }
+.bubble-them { -fx-background-color: -cui-raised; -fx-background-radius: 12 12 12 2; -fx-padding: 7 11 5 11; }
+.ticks { -fx-text-fill: -cui-muted; -fx-font-size: 11px; }
+.ticks-read { -fx-text-fill: #5cc4f2; -fx-font-size: 11px; -fx-font-weight: bold; }
+.day-pill { -fx-background-color: #352c1c; -fx-background-radius: 8; -fx-padding: 3 10 3 10; -fx-font-size: 11px; -fx-text-fill: -cui-gold; }
+.unread-badge { -fx-background-color: -cui-gold; -fx-text-fill: -cui-on-gold; -fx-background-radius: 10; -fx-padding: 1 7 1 7; -fx-font-size: 11px; -fx-font-weight: bold; }
+.composer { -fx-background-color: -cui-surface; -fx-padding: 8 12 8 12; }
+
+.toast { -fx-background-color: -cui-raised; -fx-text-fill: -cui-text; -fx-border-color: -cui-gold; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 10 18 10 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 12, 0, 0, 3); }
+.clock-label { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: -cui-gold; -fx-font-family: "Consolas", "Courier New", monospace; }
