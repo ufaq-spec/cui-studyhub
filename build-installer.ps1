@@ -29,6 +29,14 @@ function Require-Command([string]$Name, [string]$Hint) {
     if ($null -eq $c) { Fail "$Name was not found. $Hint" }
     return $c.Source
 }
+# Runs a native .exe without letting its stderr output abort the script.
+# PowerShell 5.1 turns native stderr into errors, and $ErrorActionPreference='Stop'
+# would kill the build on harmless output such as "java -version" or a Maven [WARNING].
+function Invoke-Native([string]$Exe, [string[]]$Arguments) {
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { & $Exe @Arguments } finally { $ErrorActionPreference = $previous }
+}
 
 Push-Location $root
 try {
@@ -61,24 +69,34 @@ try {
         Fail "WiX Toolset not found (jpackage needs it for .exe). Install WiX 3.14 and re-open the terminal."
     }
     if ($wix4) {
-        $wixVersion = (& $wix4.Source --version 2>&1 | Out-String).Trim()
+        $wixVersion = (Invoke-Native $wix4.Source @('--version') | Out-String).Trim()
         Write-Host "WiX: $wixVersion"
         if ($wixVersion -match '^7\.') {
             if (-not (Test-Path (Join-Path $env:USERPROFILE '.wix\wix7-osmf-eula.txt'))) { Fail "Run once: wix eula accept wix7" }
-            $ext = (& $wix4.Source extension list --global 2>&1 | Out-String)
+            $ext = (Invoke-Native $wix4.Source @('extension', 'list', '--global') | Out-String)
             if ($ext -notmatch 'WixToolset\.Util\.wixext\s+7\.') { Fail "Run once: wix extension add --global WixToolset.Util.wixext/7.0.1" }
             if ($ext -notmatch 'WixToolset\.UI\.wixext\s+7\.')   { Fail "Run once: wix extension add --global WixToolset.UI.wixext/7.0.1" }
         }
     } else { Write-Host "WiX: 3.x (candle/light)" }
 
-    $jdkLine = (& $java -version 2>&1 | Out-String)
+    $jdkLine = (Invoke-Native $java @('-version') | Out-String)
     if ($jdkLine -match 'version "(\d+)') {
         if ([int]$Matches[1] -lt [int]$cfg.MinJdk) { Fail "JDK $($Matches[1]) found, but this project needs JDK $($cfg.MinJdk) or newer." }
     }
 
     # ---- Maven build + dependency jars ---------------------------------------
+    # ---- start from a clean target -------------------------------------------
+    # jpackage marks its .exe read-only, and Maven's clean goal then cannot delete it.
+    $targetDir = Join-Path $root 'target'
+    if (Test-Path $targetDir) {
+        Get-ChildItem $targetDir -Recurse -File -Force -ErrorAction SilentlyContinue |
+            Where-Object { $_.IsReadOnly } | ForEach-Object { $_.IsReadOnly = $false }
+        Remove-Item $targetDir -Recurse -Force -ErrorAction SilentlyContinue
+        if (Test-Path $targetDir) { Write-Host "Warning: could not fully remove target, Maven will try again." -ForegroundColor Yellow }
+    }
+
     Write-Host "`nRunning Maven package..." -ForegroundColor Cyan
-    & $mvn -B clean package
+    Invoke-Native $mvn @('-B', 'clean', 'package')
     if ($LASTEXITCODE -ne 0) { Fail "Maven build failed (exit $LASTEXITCODE)." }
 
     $jarPath = Join-Path $root "target\$jarName"
@@ -89,16 +107,27 @@ try {
     Copy-Item $jarPath $inputDir
 
     Write-Host "Collecting dependency jars (JavaFX etc.)..." -ForegroundColor Cyan
-    & $mvn -B -q "org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies" `
-        "-DoutputDirectory=$inputDir" "-DincludeScope=runtime"
+    Invoke-Native $mvn @('-B', '-q', 'org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies',
+        "-DoutputDirectory=$inputDir", '-DincludeScope=runtime')
     if ($LASTEXITCODE -ne 0) { Fail "Could not copy dependencies (exit $LASTEXITCODE)." }
 
     # ---- runtime modules: keep only the ones this JDK actually has -----------
-    $available = @(& $java --list-modules 2>$null | ForEach-Object { ($_ -split '@')[0] })
+    $available = @(Invoke-Native $java @('--list-modules') | ForEach-Object { ($_ -split '@')[0] })
     $modules = @($cfg.Modules | Where-Object { $available -contains $_ })
     $modules = @('java.base') + $modules | Select-Object -Unique
 
     # ---- jpackage -------------------------------------------------------------
+    # jpackage on Windows splits its command line at spaces, and this project folder
+    # ("CUIWahStudyHub - With Images and Theme") contains spaces. The 8.3 short path
+    # (e.g. C:\Users\HP\DOWNLO~1\CUIWAH~4) has none, so jpackage can open it.
+    $shortRoot = $root
+    try {
+        $fso = New-Object -ComObject Scripting.FileSystemObject
+        $shortRoot = $fso.GetFolder($root).ShortPath
+    } catch { Write-Host "Could not read the short path, using the full path." -ForegroundColor Yellow }
+    $inputShort = Join-Path $shortRoot 'target\installer-input'
+    $destShort  = Join-Path $shortRoot 'target\installer'
+
     $installerDir = Join-Path $root 'target\installer'
     if (Test-Path $installerDir) { Remove-Item -Recurse -Force $installerDir }
     New-Item -ItemType Directory -Path $installerDir | Out-Null
@@ -109,10 +138,10 @@ try {
         '--app-version', $appVersion,
         '--vendor', $cfg.Vendor,
         '--description', $cfg.Description,
-        '--input', $inputDir,
+        '--input', $inputShort,
         '--main-jar', $jarName,
         '--main-class', $cfg.MainClass,
-        '--dest', $installerDir,
+        '--dest', $destShort,
         '--win-menu', '--win-shortcut', '--win-dir-chooser',
         '--win-menu-group', $cfg.AppName,
         '--win-upgrade-uuid', $cfg.UpgradeUuid,
@@ -122,19 +151,19 @@ try {
     if ($cfg.PerUserInstall) { $jpArgs += '--win-per-user-install' }
     foreach ($o in $cfg.JavaOptions) { $jpArgs += @('--java-options', $o) }
 
-    $icon = Join-Path $root $cfg.Icon
+    $icon = Join-Path $shortRoot $cfg.Icon
     if ($cfg.Icon -and (Test-Path $icon)) { $jpArgs += @('--icon', $icon) }
     else { Write-Host "No icon found at '$($cfg.Icon)', using the default Java icon." -ForegroundColor Yellow }
 
     foreach ($f in $cfg.ExtraFolders) {
-        $p = Join-Path $root $f
+        $p = Join-Path $shortRoot $f
         if (Test-Path $p) { $jpArgs += @('--app-content', $p) }
         else { Write-Host "Extra folder '$f' not found, skipping." -ForegroundColor Yellow }
     }
     if ($VerboseOutput) { $jpArgs += '--verbose' }
 
     Write-Host "`nRunning jpackage..." -ForegroundColor Cyan
-    & $jpackage @jpArgs
+    Invoke-Native $jpackage $jpArgs
     if ($LASTEXITCODE -ne 0) { Fail "jpackage failed (exit $LASTEXITCODE)." }
 
     $built = Get-ChildItem $installerDir -Filter '*.exe' -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
