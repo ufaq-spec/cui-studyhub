@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"pk.edu.cui.wah.studyhub.app"},{"l":"pk.edu.cui.wah.studyhub.domain"},{"l":"pk.edu.cui.wah.studyhub.model"},{"l":"pk.edu.cui.wah.studyhub.persistence"},{"l":"pk.edu.cui.wah.studyhub.service"},{"l":"pk.edu.cui.wah.studyhub.ui"},{"l":"pk.edu.cui.wah.studyhub.util"}];updateSearchResults();
